@@ -80,6 +80,12 @@
     ];
   };
 
+  # System-wide fonts (registered with Fontconfig)
+  fonts.packages = with pkgs; [
+    nerd-fonts.meslo-lg
+    nerd-fonts.jetbrains-mono
+  ];
+
   # Install firefox.
   programs.firefox.enable = true;
   # Install git.
@@ -88,12 +94,29 @@
   programs.hyprland.enable = true;
   # Install nvim
   programs.neovim.enable = true;
+  
+  #
+  programs.zsh.enable = true;
+  users.users.robert.shell = pkgs.zsh;
 
   # Install packages without dedicated programs.* modules
   environment.systemPackages = with pkgs; [
     ghostty
     wget
     stow
+    zsh-powerlevel10k
+    uv
+    clang
+    cmake
+    gnumake
+    ninja
+    nodejs
+    rustup
+    vscode.fhs
+    antigravity-cli
+    claude-code
+    pciutils
+    cudaPackages.cudatoolkit
   ]; 
 
   # Enable Steam and required 32-bit drivers/libraries
@@ -105,9 +128,33 @@
 
   # Optional: Enable GameMode for automatic CPU/GPU performance optimizations while gaming
   programs.gamemode.enable = true;
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    stdenv.cc.cc.lib
+    zlib
+    libGL
+  ];
+
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+
+  
+  # Enable OpenGL/Vulkan + 32-bit support (required for Steam)
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
+  
+  # Load the NVIDIA driver for Xorg and Wayland (GNOME & Hyprland)
+  services.xserver.videoDrivers = [ "nvidia" ];
+  
+  hardware.nvidia = {
+    modesetting.enable = true;
+    open = true; # Required for RTX 50-series (Blackwell)
+    nvidiaSettings = true;
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
+  };
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
