@@ -37,6 +37,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("hyprpaper")
 	hl.exec_cmd("hypridle")
 	hl.exec_cmd("hyprctl setcursor breeze_cursors 24")
+	hl.exec_cmd("env WEBKIT_DISABLE_DMABUF_RENDERER=1 spokenly")
 end)
 
 -----------------------
