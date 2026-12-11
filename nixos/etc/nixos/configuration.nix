@@ -95,9 +95,14 @@
   # Install nvim
   programs.neovim.enable = true;
   
-  #
-  programs.zsh.enable = true;
+  # ZHS
   users.users.robert.shell = pkgs.zsh;
+
+  programs.zsh = {
+    enable = true;
+    autosuggestions.enable = true;
+    syntaxHighlighting.enable = true; # Highlights valid commands green, typos red
+  };
 
   # Install packages without dedicated programs.* modules
   environment.systemPackages = with pkgs; [
@@ -106,6 +111,13 @@
     stow
     zsh-powerlevel10k
     uv
+    fzf
+    tmux
+    cmatrix
+    gcc
+    unzip
+    ripgrep
+    fd
     clang
     cmake
     gnumake
@@ -117,6 +129,11 @@
     claude-code
     pciutils
     cudaPackages.cudatoolkit
+    (python3.withPackages (ps: [ ps.pip ]))
+    tree-sitter
+    cmake-language-server
+    eza
+    zoxide
   ]; 
 
   # Enable Steam and required 32-bit drivers/libraries

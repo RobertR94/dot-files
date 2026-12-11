@@ -82,5 +82,10 @@ return {
             local hl = "DiagnosticSign" .. type
             vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = "" })
         end
+        -- Enable cmake LSP using the system-installed cmake-language-server
+        vim.lsp.config("cmake", {
+            capabilities = capabilities,
+        })
+        vim.lsp.enable("cmake")
     end,
 }

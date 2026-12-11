@@ -5,9 +5,7 @@ return {
             "clangd",
             "lua_ls",
             "rust_analyzer",
-            "cmake",
             "pyright",
-            "kotlin-lsp",
         },
         automatic_installation = true,
         automatic_enable = {
